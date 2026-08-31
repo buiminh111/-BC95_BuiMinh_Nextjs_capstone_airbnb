@@ -1,0 +1,36 @@
+import React from 'react'
+
+const Header = () => {
+    return (
+        <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
+            <div className="max-w-5xl mx-auto flex items-center justify-between px-6 py-4">
+                <a href="#" className="flex items-center gap-2 text-rose-500 font-bold text-2xl">
+                    <span>🏠</span><span>airbnb</span>
+                </a>
+                <div className="flex items-center border border-gray-300 rounded-full shadow-sm px-4 py-2">
+                    <span className="pr-3 text-sm font-medium">Địa điểm bất kỳ</span>
+                    <span className="px-3 text-sm font-medium">Thời gian bất kỳ</span>
+                    <span className="pl-3 text-sm text-gray-500">Thêm khách</span>
+                    <span className="ml-2 bg-rose-500 text-white rounded-full p-2 text-xs">🔍</span>
+                </div>
+                <div className="relative">
+                    <button className="flex items-center gap-2 border border-gray-300 rounded-full px-3 py-2 hover:shadow-md transition">
+                        <span>☰</span>
+                        <span className="bg-gray-500 text-white rounded-full w-7 h-7 flex items-center justify-center text-sm">👤</span>
+                    </button>
+                    <div id="menu" className="hidden absolute top-14 right-0 w-72 bg-white rounded-2xl shadow-lg border border-gray-200 py-2 z-50">
+                        <div className="px-4 py-3 hover:bg-gray-50 cursor-pointer text-sm">Trung tâm trợ giúp</div>
+                        <div className="border-t border-gray-200 my-1" />
+                        <div className="px-4 py-3 hover:bg-gray-50 cursor-pointer text-sm font-semibold">Trở thành host</div>
+                        <div className="border-t border-gray-200 my-1" />
+                        <div className="px-4 py-3 hover:bg-gray-50 cursor-pointer text-sm">Đăng nhập hoặc đăng ký</div>
+                        <div className="px-4 py-3 hover:bg-gray-50 cursor-pointer text-sm">Trang quản trị</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+    )
+}
+
+export default Header
