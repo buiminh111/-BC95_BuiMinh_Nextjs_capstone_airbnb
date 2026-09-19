@@ -2,15 +2,9 @@ import React from "react";
 import { ApiLocation, ApiRoom } from "../lib/api";
 import Link from "next/link";
 
-const RoomCard = ({
-  room,
-  location,
-}: {
-  room: ApiRoom;
-  location?: ApiLocation;
-}) => {
+const RoomCard = ({ room, location }: { room: ApiRoom; location?: ApiLocation }) => {
   return (
-    <Link href={`/rooms/${room.id}`} className="cursor-pointer group block">
+    <Link href={`/rooms/${room.id}`} className="group block min-w-0 cursor-pointer">
       <div className="relative w-full aspect-square rounded-xl overflow-hidden">
         <img
           src={room.hinhAnh}
@@ -20,10 +14,8 @@ const RoomCard = ({
       </div>
       <div className="mt-2">
         <p className="font-medium text-sm truncate">{room.tenPhong}</p>
-        <p className="text-gray-500 text-sm truncate">
-          {location?.tenViTri ?? "không xác định"}
-        </p>
-        <p className="text-gray-500 text-sm">
+        <p className="text-gray-500 text-sm truncate">{location?.tenViTri ?? "không xác định"}</p>
+        <p className="truncate text-sm text-gray-500">
           {room.khach} khách · {room.phongNgu} phòng ngủ · {room.giuong} giường
         </p>
         <p className="text-sm mt-1">

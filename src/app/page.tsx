@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Header from "./components/Header";
 import Category from "./components/Category";
 import { getLocations, getRooms } from "./lib/api";
@@ -24,11 +23,11 @@ export default async function Home() {
       <Header />
       <Category />
       {/* dùng hàm map để render list room */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-10">
+      <main className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-x-4 gap-y-8 px-4 py-6 min-[480px]:grid-cols-2 sm:px-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-6 xl:gap-y-10">
         {listRoom.map((room) => (
           <RoomCard key={room.id} room={room} location={locationMap.get(room.maViTri)} />
         ))}
-      </div>
+      </main>
     </div>
   );
 }

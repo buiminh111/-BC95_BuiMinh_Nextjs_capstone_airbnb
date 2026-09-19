@@ -40,10 +40,10 @@ const LoginPage = () => {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gray-50 px-6">
+    <main className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-8 sm:px-6">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-8 shadow-lg"
+        className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-5 shadow-lg sm:p-8"
       >
         <h1 className="text-2xl font-semibold mb-2">Đăng nhập</h1>
 
