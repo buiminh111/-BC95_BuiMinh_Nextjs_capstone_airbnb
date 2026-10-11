@@ -20,7 +20,7 @@ const getDateAfter = (days: number) => {
 
 const BookingCard = ({ roomId, price, maxGuests }: BookingCardProps) => {
   const router = useRouter();
-  //react states that store values that can chang
+  //react states that store values that can change
   const [guests, setGuests] = useState(1);
   const [checkIn, setCheckIn] = useState(() => getDateAfter(0));
   const [checkOut, setCheckOut] = useState(() => getDateAfter(1));
@@ -78,14 +78,14 @@ const BookingCard = ({ roomId, price, maxGuests }: BookingCardProps) => {
   };
 
   return (
-    <div className="rounded-2xl border border-gray-300 p-4 shadow-lg sm:p-6 lg:sticky lg:top-24">
+    <div className="border border-gray-300 rounded-2xl shadow-lg p-6 sticky top-24">
       <p className="text-lg mb-4">
         <span className="font-semibold">${price} USD</span>
         <span className="text-gray-500 text-base"> / đêm</span>
       </p>
 
       <div className="border border-gray-400 rounded-xl overflow-hidden mb-4">
-        <div className="grid grid-cols-1 divide-y divide-gray-400 min-[420px]:grid-cols-2 min-[420px]:divide-x min-[420px]:divide-y-0">
+        <div className="grid grid-cols-2 divide-x divide-gray-400">
           <label className="p-3">
             <span className="block text-[10px] font-semibold uppercase">Nhận phòng</span>
 
@@ -123,7 +123,7 @@ const BookingCard = ({ roomId, price, maxGuests }: BookingCardProps) => {
           </label>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-400 p-3">
+        <div className="border-t border-gray-400 p-3 flex items-center justify-between">
           <div>
             <p className="text-[10px] font-semibold uppercase">Khách</p>
             <p className="text-sm">

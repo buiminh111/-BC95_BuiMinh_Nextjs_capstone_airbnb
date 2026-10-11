@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "@/app/lib/api";
-import { setSession } from "@/app/lib/session";
+import { useAuth } from "@/app/context/AuthContext";
 
 const LoginPage = () => {
   const router = useRouter();
@@ -13,6 +13,9 @@ const LoginPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
+  // Access the login function from AuthContext
+  const { login } = useAuth();
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
@@ -21,8 +24,13 @@ const LoginPage = () => {
       setIsLoading(true);
 
       const session = await signIn(email, password);
-      setSession(session);
+
+      //OLD:
       // setSession() saves the returned user and token in localStorage and a cookie.
+      //setSession(session);
+
+      //NEW:
+      login(session); // Use the login function from AuthContext to save the session
 
       //allowing the user to return to the same room after login.
       const nextPath = new URLSearchParams(window.location.search).get("next");
@@ -47,7 +55,9 @@ const LoginPage = () => {
       >
         <h1 className="text-2xl font-semibold mb-2">Đăng nhập</h1>
 
-        <p className="text-sm text-gray-500 mb-6">Đăng nhập để tiếp tục đặt phòng.</p>
+        <p className="text-sm text-gray-500 mb-6">
+          Đăng nhập để tiếp tục đặt phòng.
+        </p>
 
         <label className="block mb-4">
           <span className="block text-sm font-medium mb-1">Email</span>

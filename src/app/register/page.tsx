@@ -3,10 +3,11 @@
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn, signUp } from "@/app/lib/api";
-import { setSession } from "@/app/lib/session";
-
+import { useAuth } from "@/app/context/AuthContext";
 const RegisterPage = () => {
   const router = useRouter();
+
+  const { login } = useAuth();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -37,7 +38,7 @@ const RegisterPage = () => {
       });
 
       const session = await signIn(email, password);
-      setSession(session);
+      login(session);
 
       const nextPath = new URLSearchParams(window.location.search).get("next");
 
